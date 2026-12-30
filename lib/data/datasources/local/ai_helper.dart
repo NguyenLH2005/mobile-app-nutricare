@@ -36,10 +36,10 @@ class AIHelper {
     'Bạch tuộc', 'Bắp cải', 'Bầu', 'Bí đỏ', 'Bơ', 
     'Cà chua', 'Cá điêu hồng', 'Cá hồi', 'Cá lóc', 'Cá ngừ', 
     'Cà rốt', 'Cá thu', 'Cải xanh', 'Cam', 'Chôm chôm', 
-    'Chuối', 'Cua', 'Dâu tây', 'Đu đủ', 'Dưa hấu', 'Dưa leo', 
+    'Chuối', 'Cua', 'Đậu bắp', 'Dâu tây', 'Đu đủ', 'Dưa hấu', 'Dưa leo', 
     'Ếch', 'Hạnh nhân', 'Khổ qua', 'Khoai lang', 'Khoai tây', 
     'Khóm', 'Lê', 'Mực', 'Nấm đùi gà', 'Nấm kim châm', 'Nấm rơm', 
-    'Ngô', 'Nho', 'Óc chó', 'Ổi', 'Ớt chuông', 
+    'Ngô', 'Nho', 'Ổi', 'Ớt chuông', 
     'Rau muống', 'Sầu riêng', 'Súp lơ', 'Táo', 'Thanh long', 
     'Thịt bò', 'Thịt gà', 'Thịt heo', 'Thịt vịt', 'Tôm', 'Trứng', 
     'Vải', 'Xoài'
@@ -134,7 +134,7 @@ class AIHelper {
         maxFoodProb = foodProb;
         maxFoodIndex = i;
       }
-      if (labelProb > maxLabelProb && labelProb > 0.20) {
+      if (labelProb > maxLabelProb && labelProb >= 0.67) {
         maxLabelProb = labelProb;
         maxLabelIndex = i;
       }
@@ -207,7 +207,7 @@ class AIHelper {
     }
 
     String croppedFoodPath;
-    if (maxFoodIndex != -1 && maxFoodProb >= 0.08) {
+    if (maxFoodIndex != -1 && maxFoodProb >= 0.4) {
       croppedFoodPath = await cropAndSave(maxFoodIndex);
     } else {
       // Cơ chế Fallback an toàn, không để văng Exception
@@ -215,7 +215,7 @@ class AIHelper {
     }
 
     String? croppedLabelPath;
-    if (maxLabelIndex != -1 && maxLabelProb > 0.20) {
+    if (maxLabelIndex != -1 && maxLabelProb >= 0.67) {
       croppedLabelPath = await cropAndSave(maxLabelIndex);
     }
 

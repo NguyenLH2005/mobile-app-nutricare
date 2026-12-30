@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:nckh_app/data/datasources/local/ai_helper.dart';
 import 'package:nckh_app/data/models/scan_history_model.dart';
 import 'package:nckh_app/data/models/user_profile_model.dart';
 import 'package:nckh_app/data/repositories/food_repository.dart';
@@ -61,7 +62,25 @@ void main() {
     expect(repo.getPartsForLabel('Thịt vịt'), ['Cả con']);
 
     expect(repo.findFoodByName('Hạnh nhân'), isNotNull);
-    expect(repo.findFoodByName('Óc chó'), isNotNull);
+    expect(repo.findFoodByName('Óc chó'), isNull);
+
+    final okra = repo.findFoodByName('Đậu bắp');
+    expect(okra, isNotNull);
+    expect(okra!['Nhóm Dinh Dưỡng Chính'], 'Chất xơ, Vitamin và chất khoáng');
+    expect(double.parse(okra['Năng lượng'].toString()), 33.0);
+    expect(double.parse(okra['Chất đạm'].toString()), 1.9);
+    expect(double.parse(okra['Chất béo (Fat)'].toString()), 0.19);
+    expect(double.parse(okra['Chất bột đường'].toString()), 7.5);
+    expect(double.parse(okra['Chất xơ'].toString()), 3.2);
+    expect(double.parse(okra['Đồng'].toString()), closeTo(0.109, 0.001));
+    expect(double.parse(okra['Vitamin A (RAE)'].toString()), closeTo(35.79, 0.01));
+
+    expect(AIHelper.labels.length, 50);
+    expect(AIHelper.labels[17], 'Đậu bắp');
+    expect(AIHelper.labels, isNot(contains('Óc chó')));
+    for (final label in AIHelper.labels) {
+      expect(repo.findFoodByName(label), isNotNull, reason: 'Missing CSV match for $label');
+    }
 
     final octopus = repo.findFoodByName('Bạch tuộc');
     expect(octopus, isNotNull);
